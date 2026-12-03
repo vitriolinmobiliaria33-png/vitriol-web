@@ -63,6 +63,14 @@ function renderizarPropiedad(p) {
   // Precio
 document.getElementById('detallePrecio').textContent =
   `${p.Moneda === 'USD' ? 'USD' : p.Moneda === 'EUR' ? '€' : '$'} ${Number(p.price).toLocaleString('es-AR')}`
+  // 03/12/2026: precio anterior tachado al lado del actual (Martín: "que se vea que valía 50.000")
+  const PRECIO_ANTES = { 20: 50000 }
+  if (PRECIO_ANTES[p.id]) {
+    const tach = document.createElement('s')
+    tach.textContent = `${p.Moneda === 'USD' ? 'USD' : p.Moneda === 'EUR' ? '€' : '$'} ${PRECIO_ANTES[p.id].toLocaleString('es-AR')}`
+    tach.style.cssText = 'opacity:.6;font-size:.62em;margin-right:.45em;text-decoration-thickness:2px'
+    document.getElementById('detallePrecio').prepend(tach)
+  }
   // Características (ocultar si no tiene valor)
   if (p.bedrooms) {
     document.getElementById('cantDormitorios').textContent = p.bedrooms
