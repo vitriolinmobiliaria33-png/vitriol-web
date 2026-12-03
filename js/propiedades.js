@@ -68,7 +68,7 @@ document.getElementById('detallePrecio').textContent =
   if (PRECIO_ANTES[p.id]) {
     const tach = document.createElement('s')
     tach.textContent = `${p.Moneda === 'USD' ? 'USD' : p.Moneda === 'EUR' ? '€' : '$'} ${PRECIO_ANTES[p.id].toLocaleString('es-AR')}`
-    tach.style.cssText = 'opacity:.6;font-size:.62em;margin-right:.45em;text-decoration-thickness:2px'
+    tach.style.cssText = 'opacity:.85;font-size:.8em;margin-right:.5em;text-decoration-thickness:3px;text-decoration-color:#e05050'
     document.getElementById('detallePrecio').prepend(tach)
   }
   // Características (ocultar si no tiene valor)
