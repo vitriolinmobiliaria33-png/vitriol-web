@@ -222,6 +222,7 @@ if (propiedad.Imagenes && propiedad.Imagenes.length > 0) {
             <img src="${imagenUrl}" alt="Imagen de propiedad">
             <div class="card-info">
                 <h3 class="precio">
+                ${PRECIO_ANTES[propiedad.id] ? `<s style="text-decoration-thickness:2px;text-decoration-color:#e05050;margin-right:.4em">${propiedad.Moneda === 'USD' ? 'USD' : propiedad.Moneda === 'EUR' ? '€' : '$'} ${PRECIO_ANTES[propiedad.id].toLocaleString('es-AR')}</s>` : ''}
                 ${propiedad.Moneda === 'USD' ? 'USD' : propiedad.Moneda === 'EUR' ? '€' : '$'}
                 ${propiedad.price ? propiedad.price.toLocaleString('es-AR') : 'Consultar'}
                 </h3>
@@ -234,6 +235,9 @@ if (propiedad.Imagenes && propiedad.Imagenes.length > 0) {
     contenedor.innerHTML += card;
   });
 }
+
+// Precio anterior que se muestra tachado (web 20, La Rioja 3231: antes USD 50.000)
+const PRECIO_ANTES = { 20: 50000 };
 
 window.verPropiedad = function(id) {
     window.location.href = `propiedades.html?id=${id}`;

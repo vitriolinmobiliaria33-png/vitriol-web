@@ -60,6 +60,9 @@ function mostrarPropiedades(propiedades){
 
 }
 
+// Precio anterior que se muestra tachado (web 20, La Rioja 3231: antes USD 50.000)
+const PRECIO_ANTES = { 20: 50000 }
+
 function renderPropiedades(){
 
   const contenedor = document.getElementById("Propiedades")
@@ -78,6 +81,7 @@ function renderPropiedades(){
 <div class="card-info">
 
 <h3>
+  ${PRECIO_ANTES[propiedad.id] ? `<s style="text-decoration-thickness:2px;text-decoration-color:#e05050;margin-right:.4em">${propiedad.Moneda?.trim().toUpperCase() === 'USD' ? 'USD' : propiedad.Moneda?.trim().toUpperCase() === 'EUR' ? '€' : '$'} ${PRECIO_ANTES[propiedad.id].toLocaleString('es-AR')}</s>` : ''}
   ${propiedad.Moneda?.trim().toUpperCase() === 'USD' ? 'USD' : propiedad.Moneda?.trim().toUpperCase() === 'EUR' ? '€' : '$'}
   ${propiedad.price.toLocaleString('es-AR')}
 </h3>
