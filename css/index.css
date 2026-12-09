@@ -1964,3 +1964,21 @@ filter: brightness(1);
 @media (max-width: 768px) {
   .hero-content h1.titulo-aro { padding: 20px 30px; }
 }
+
+/* Frase debajo del título: letras amarillas sobre franja negra con bordes rojos, para que resalte (09/12/2026) */
+.hero-content p.frase-resalta {
+  display: inline-block;
+  max-width: 920px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #FFD400;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-left: 6px solid #E10600;
+  border-right: 6px solid #E10600;
+  border-radius: 6px;
+  text-shadow: none;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+}
+@media (max-width: 768px) {
+  .hero-content p.frase-resalta { padding: 10px 16px; border-left-width: 4px; border-right-width: 4px; }
+}
