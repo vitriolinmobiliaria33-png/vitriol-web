@@ -1917,3 +1917,50 @@ filter: brightness(1);
 .whatsapp-float.oculto{
   display: none !important;
 }
+
+/* Título del inicio en dorado, encerrado por un aro que se ve siempre (09/12/2026) */
+.hero-content h1.titulo-aro {
+  position: relative;
+  display: inline-block;
+  padding: 26px 58px;
+  margin-bottom: 22px;
+  text-shadow: none;
+}
+.titulo-oro {
+  position: relative;
+  z-index: 1;
+  color: #E8C56A;
+  background: linear-gradient(180deg, #FFF1C1 0%, #E8C56A 45%, #C9952B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 10px rgba(0,0,0,0.75));
+  padding-top: 0.08em;
+}
+.aro {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.aro ellipse { fill: none; vector-effect: non-scaling-stroke; }
+.aro-base {
+  stroke: #E8C56A;
+  stroke-width: 2.5px;
+  filter: drop-shadow(0 0 6px rgba(232,197,106,0.85)) drop-shadow(0 0 2px rgba(0,0,0,0.8));
+}
+.aro-luz {
+  stroke: #FFFFFF;
+  stroke-width: 4px;
+  stroke-linecap: round;
+  stroke-dasharray: 12 88;
+  filter: drop-shadow(0 0 8px #FFF1C1);
+  animation: aro-gira 6s linear infinite;
+}
+@keyframes aro-gira { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@media (prefers-reduced-motion: reduce) { .aro-luz { animation: none; } }
+@media (max-width: 768px) {
+  .hero-content h1.titulo-aro { padding: 20px 30px; }
+}
