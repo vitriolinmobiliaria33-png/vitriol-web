@@ -577,3 +577,21 @@ body.en-page {
   .en-inicio .hero-content { margin-top: 4vh; }
 }
 .en-card-precio span { white-space: nowrap; }
+
+/* 10/12/2026: íconos de Instagram y Facebook al final del menú (unos 110 px más). */
+@media (max-width: 3199.98px) {
+  .en-page .navbar:has(.redes-nav)::after { display: none; }
+}
+@media (min-width: 1460px) and (max-width: 1579.98px) {
+  .en-page .navbar-links:has(.redes-nav) .idioma-switch .idioma-nombre { display: none; }
+  .en-page .navbar-links:has(.redes-nav) .idioma-switch .idioma-codigo { display: inline; }
+}
+@media (min-width: 1580px) and (max-width: 1649.98px) {
+  html[lang="de"] .en-page .navbar-links:has(.redes-nav) .idioma-switch .idioma-nombre { display: none; }
+  html[lang="de"] .en-page .navbar-links:has(.redes-nav) .idioma-switch .idioma-codigo { display: inline; }
+}
+@media (min-width: 901px) and (max-width: 1000.98px) {
+  .en-page .redes-nav { gap: 8px; padding-left: 8px; }
+  .en-page .redes-nav .red-ic svg { width: 17px; height: 17px; }
+  .en-page .navbar-links:has(.redes-nav) { gap: 0.7rem; }
+}
