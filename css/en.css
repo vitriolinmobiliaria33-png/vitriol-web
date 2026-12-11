@@ -595,3 +595,12 @@ body.en-page {
   .en-page .redes-nav .red-ic svg { width: 17px; height: 17px; }
   .en-page .navbar-links:has(.redes-nav) { gap: 0.7rem; }
 }
+
+/* 11/12/2026: inicio en otros idiomas. El hero crece con el contenido (en el celular los idiomas de
+   arriba quedaban tapados por el menú) e Instagram y Facebook van arriba de los idiomas. */
+.en-inicio .hero { height: auto; min-height: 100vh; min-height: 100svh; padding: 112px 0 56px; box-sizing: border-box; }
+.en-inicio .hero-content { margin-top: 0; }
+.en-inicio .redes-hero.redes-hero-en { position: static; justify-content: center; margin: 0 auto 16px; }
+@media (max-width: 900px) {
+  .en-inicio .hero { padding: 96px 0 48px; }
+}
