@@ -12,10 +12,10 @@
 (function () {
   'use strict';
 
-  var IDIOMAS = ['en', 'de', 'it', 'fr'];
+  var IDIOMAS = ['en', 'de', 'it', 'fr', 'he'];   // hebreo desde el 30/12/2026
   var L = String(document.documentElement.lang || '').slice(0, 2).toLowerCase();
   if (IDIOMAS.indexOf(L) === -1) L = 'en';
-  var LOCALE = { en: 'en-GB', de: 'de-DE', it: 'it-IT', fr: 'fr-FR' }[L];
+  var LOCALE = { en: 'en-GB', de: 'de-DE', it: 'it-IT', fr: 'fr-FR', he: 'he-IL' }[L];
   var SB = 'https://lirhxxvemagoyvlijfrj.supabase.co/rest/v1/';
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxpcmh4eHZlbWFnb3l2bGlqZnJqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI1OTUzMjYsImV4cCI6MjA4ODE3MTMyNn0.s-E_H_9awM0zZ_r14SH6NmEJ3Y4KeUo_R3CxQKQ7sDw';
   var WA = '5493512761400';
@@ -26,13 +26,14 @@
     en: { inicio: '/en/', lista: '/en/properties.html', ficha: '/en/property.html' },
     de: { inicio: '/de/', lista: '/de/immobilien.html', ficha: '/de/immobilie.html' },
     it: { inicio: '/it/', lista: '/it/immobili.html', ficha: '/it/immobile.html' },
-    fr: { inicio: '/fr/', lista: '/fr/biens.html', ficha: '/fr/bien.html' }
+    fr: { inicio: '/fr/', lista: '/fr/biens.html', ficha: '/fr/bien.html' },
+    he: { inicio: '/he/', lista: '/he/properties.html', ficha: '/he/property.html' }
   };
   var U = URLS[L];
   // Links "ver esta propiedad en…" de la ficha: cada uno en su idioma.
   var VER_EN = {
     es: 'Ver esta propiedad en español', en: 'View this property in English', de: 'Diese Immobilie auf Deutsch ansehen',
-    it: 'Vedi questo immobile in italiano', fr: 'Voir ce bien en français'
+    it: 'Vedi questo immobile in italiano', fr: 'Voir ce bien en français', he: 'לצפייה בנכס בעברית'
   };
 
   var TX = ({
@@ -159,6 +160,37 @@
       wa_prop: "Bonjour ! Ce bien m'intéresse : {t} ({u})", asunto: 'Demande : {t}',
       nota_cambio: "Conversions approximatives : 1 € = {eur} USD (Banque centrale européenne, {f1}) et 1 USD = {ars} ARS (taux officiel en Argentine, {f2}). Seul le prix dans la devise d'origine fait foi.",
       foto: 'photo', anterior: 'Page précédente', siguiente: 'Page suivante'
+    },
+    he: {
+      todas_op: 'קנייה או שכירות', comprar: 'קנייה', alquilar: 'שכירות',
+      todos_tipos: 'כל סוגי הנכסים', tipo: 'סוג הנכס', otro: 'נכס',
+      lugar: 'חיפוש לפי מיקום', buscar: 'חיפוש נכסים',
+      dorm: 'חדרי שינה', dorm_n: '{n} חדרי שינה לפחות', cualquiera: 'הכול',
+      precio: 'מחיר', moneda: 'מטבע', min: 'מינימום', max: 'מקסימום', aplicar: 'אישור', limpiar: 'ניקוי',
+      precio_desde: 'החל מ-{a}', precio_hasta: 'עד {b}',
+      precio_nota: 'מחירים במטבעות אחרים מומרים בקירוב.',
+      orden: ['החדשים ביותר', 'מחיר: מהנמוך לגבוה', 'מחיר: מהגבוה לנמוך'], ordenar: 'מיון',
+      filtros: 'סינון', limpiar_todo: 'ניקוי כל הסינונים',
+      cuenta1: 'נכס אחד', cuenta: '{n} נכסים',
+      ninguna: 'אין נכסים שמתאימים לסינון הזה.',
+      cargando: 'הנכסים נטענים…', cargando_ficha: 'טוען…',
+      error: 'לא הצלחנו לטעון את הנכסים. נסו שוב בעוד רגע.',
+      ver: 'לצפייה בנכס', venta: 'למכירה', alquiler: 'להשכרה', por_mes: 'לחודש',
+      consultar: 'מחיר לפי פנייה',
+      dorm1: 'חדר שינה', dormN: 'חדרי שינה', bano1: 'חדר רחצה', banoN: 'חדרי רחצה',
+      m2: 'מ"ר', m2_cub: 'בנוי', m2_tot: 'סה"כ', m2_lote: 'שטח מגרש', cochera: 'חניה', si: 'יש',
+      credito: 'משכנתא', credito_si: 'מתאים',
+      titulo_auto: { venta: '{tipo} למכירה – {lugar}', alquiler: '{tipo} להשכרה – {lugar}' },
+      desc_auto: 'התיאור המלא של הנכס בעברית יעלה בקרוב. כתבו לנו בוואטסאפ ונשלח לכם את כל הפרטים, התמונות והסרטונים.',
+      descripcion: 'תיאור', fotos: 'תמונות', video: 'וידאו',
+      interesado: 'מתעניינים בנכס הזה?', btn_wa: 'כתבו לנו בוואטסאפ', btn_mail: 'שלחו לנו דוא"ל',
+      nota_contacto: "אפשר לכתוב לנו בעברית. ימים ב'–ו' 10:00-18:00 ושבת 10:00-14:00, שעון ארגנטינה (GMT−3).",
+      mapa_exacta: 'לצפייה במיקום ב-Google Maps', mapa_zona: 'לצפייה באזור ב-Google Maps',
+      inicio: 'דף הבית', propiedades: 'נכסים', volver: 'חזרה לכל הנכסים',
+      no_esta: 'הנכס הזה כבר לא זמין.', ver_todas: 'לכל הנכסים',
+      wa_prop: 'שלום! אשמח לקבל פרטים על הנכס הזה: {t} ({u})', asunto: 'פנייה: {t}',
+      nota_cambio: 'המרה משוערת: €1 = USD {eur} (הבנק המרכזי האירופי, {f1}), USD 1 = ARS {ars} (השער הרשמי בארגנטינה, {f2}). המחיר הקובע הוא המחיר במטבע המקורי.',
+      foto: 'תמונה', anterior: 'לעמוד הקודם', siguiente: 'לעמוד הבא'
     }
   })[L];
 
@@ -177,6 +209,8 @@
     return v;
   }
   if (L === 'fr') TX = tipoFr(TX);
+
+  var M2 = ' ' + (TX.m2 || 'm²');
 
   // ── Utilidades ──────────────────────────────────────────────
   function limpiar(s) {
@@ -199,6 +233,10 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  // En hebreo (derecha a izquierda) los teléfonos van aislados, si no se ven con los grupos al revés.
+  function telLTR(s) {
+    return L === 'he' ? s.replace(/\+?\d[\d ]{7,}\d/g, '<bdi dir="ltr">$&</bdi>') : s;
+  }
   function f(plantilla, datos) {
     return plantilla.replace(/\{(\w+)\}/g, function (_, k) { return datos[k] == null ? '' : datos[k]; });
   }
@@ -217,7 +255,7 @@
   }
   function fmtPrecio(n, m) {
     var simbolo = m === 'EUR' ? '€' : m;
-    if (L === 'en') return m === 'EUR' ? '€' + num(n) : m + ' ' + num(n);   // €3,990,000 · USD 895,000
+    if (L === 'en' || L === 'he') return m === 'EUR' ? '€' + num(n) : m + ' ' + num(n);   // €3,990,000 · USD 895,000
     if (L === 'it') return simbolo + '\u00a0' + num(n);                       // € 3.990.000 · USD 895.000
     return num(n) + '\u00a0' + simbolo;                                       // 3.990.000 € (de) · 3 990 000 € (fr)
   }
@@ -276,7 +314,7 @@
     var precio = n ? fmtPrecio(n, m) + (op === 'alquiler' ? ' ' + TX.por_mes : '') : TX.consultar;
     var conv = '';
     if (n) {
-      var dest = m === 'USD' ? 'EUR' : (m === 'EUR' ? 'USD' : (L === 'en' ? 'USD' : 'EUR'));
+      var dest = m === 'USD' ? 'EUR' : (m === 'EUR' ? 'USD' : (L === 'en' || L === 'he' ? 'USD' : 'EUR'));
       var v = dest === 'USD' ? usd : usd / T.cambio.eur_usd;
       conv = '≈ ' + fmtPrecio(redondear(v), dest) + (op === 'alquiler' ? ' ' + TX.por_mes : '');
     }
@@ -284,9 +322,9 @@
     var fichas = [];
     if (p.bedrooms) fichas.push([num(p.bedrooms), p.bedrooms === 1 ? TX.dorm1 : TX.dormN]);
     if (p.bathrooms) fichas.push([num(p.bathrooms), p.bathrooms === 1 ? TX.bano1 : TX.banoN]);
-    if (p.CoverMeters && !esLote) fichas.push([num(p.CoverMeters, 2) + ' m²', TX.m2_cub.replace('m² ', '')]);
+    if (p.CoverMeters && !esLote) fichas.push([num(p.CoverMeters, 2) + M2, TX.m2_cub.replace('m² ', '')]);
     if (p.TotalMeters && (esLote || p.TotalMeters !== p.CoverMeters)) {
-      fichas.push([num(p.TotalMeters, 2) + ' m²', (esLote ? TX.m2_lote : TX.m2_tot).replace('m² ', '')]);
+      fichas.push([num(p.TotalMeters, 2) + M2, (esLote ? TX.m2_lote : TX.m2_tot).replace('m² ', '')]);
     }
     return {
       id: p.id, p: p, tr: tr, tituloOk: tituloOk, titulo: titulo, tipo: tipo, op: op,
@@ -439,7 +477,7 @@
       nFiltros: document.getElementById('biFiltrosN')
     };
     var T = null, todas = [], pagina = Math.max(1, parseInt(param('page'), 10) || 1);
-    var precioActivo = { moneda: param('cur') || (L === 'en' ? 'USD' : 'EUR'), min: param('min'), max: param('max') };
+    var precioActivo = { moneda: param('cur') || (L === 'en' || L === 'he' ? 'USD' : 'EUR'), min: param('min'), max: param('max') };
 
     el.op.value = ['1', '2'].indexOf(param('op')) !== -1 ? param('op') : '';
     el.dorm.value = ['1', '2', '3', '4'].indexOf(param('bed')) !== -1 ? param('bed') : '';
@@ -671,11 +709,11 @@
       (fichas.length ? '<div class="en-fichas">' + fichas.map(function (a) {
         return '<div class="en-ficha"><strong>' + esc(a[0]) + '</strong><span>' + esc(a[1]) + '</span></div>';
       }).join('') + '</div>' : '') +
-      '<h2>' + esc(TX.descripcion) + '</h2><div class="bi-desc' + (descOk ? '' : ' bi-desc-auto') + '">' + esc(texto) + '</div>' +
+      '<h2>' + esc(TX.descripcion) + '</h2><div class="bi-desc' + (descOk ? '' : ' bi-desc-auto') + '">' + telLTR(esc(texto)) + '</div>' +
       video +
       (galeria ? '<h2>' + esc(TX.fotos) + '</h2><div class="en-fotos">' + galeria + '</div>' : '') +
       (x.conv ? '<p class="en-nota">' + esc(f(TX.nota_cambio, { eur: num(T.cambio.eur_usd, 4), f1: fecha(T.cambio.fecha_bce), ars: num(T.cambio.ars_usd, 2), f2: fecha(T.cambio.fecha_ars) })) + '</p>' : '') +
-      '<p class="bi-volver"><a href="' + U.lista + '">← ' + esc(TX.volver) + '</a></p>' +
+      '<p class="bi-volver"><a href="' + U.lista + '">' + (L === 'he' ? '→ ' : '← ') + esc(TX.volver) + '</a></p>' +
       '</article><aside class="en-prop-der"><div class="en-contacto">' +
       '<p class="en-contacto-titulo">' + esc(TX.interesado) + '</p>' +
       '<p class="en-contacto-precio">' + esc(x.precio) + '</p>' +
