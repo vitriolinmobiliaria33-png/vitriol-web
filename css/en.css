@@ -604,3 +604,31 @@ body.en-page {
 @media (max-width: 900px) {
   .en-inicio .hero { padding: 96px 0 48px; }
 }
+
+/* ============================================================
+   30/12/2026 — Hebreo (/he/): de derecha a izquierda
+============================================================ */
+html[dir="rtl"] body, html[dir="rtl"] select, html[dir="rtl"] input, html[dir="rtl"] button,
+html[dir="rtl"] .bi-barra *, html[dir="rtl"] .bi-paginas *, html[dir="rtl"] .whatsapp-float,
+html[dir="rtl"] .idioma-hero, html[dir="rtl"] .faq-pregunta, html[dir="rtl"] .faq-body-inner p,
+html[dir="rtl"] .faq-contacto-btn { font-family: Heebo, Inter, sans-serif !important; }
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3,
+html[dir="rtl"] .en-contacto-titulo { font-family: 'Frank Ruhl Libre', Heebo, serif !important; }
+html[dir="rtl"] .en-card h3 { font-family: Heebo, sans-serif !important; }
+/* El hebreo no lleva espacio entre letras */
+html[dir="rtl"] body *:not(.navbar) { letter-spacing: normal !important; }
+html[dir="rtl"] .en-info ul, html[dir="rtl"] .en-prop-izq ul { padding-left: 0; padding-right: 20px; }
+html[dir="rtl"] .bi-precio-panel { left: auto; right: 0; }
+html[dir="rtl"] .faq-trigger { text-align: right; }
+html[dir="rtl"] .faq-category { padding-left: 0; padding-right: 2px; }
+html[dir="rtl"] .footer-info { text-align: right; }
+html[dir="rtl"] .redes-nav { margin-left: 0; padding-left: 0; margin-right: 6px; padding-right: 16px;
+  border-left: 0; border-right: 1px solid rgba(201, 168, 76, .45); }
+html[dir="rtl"] .en-page .navbar::after { display: none; }
+@media (max-width: 900px) {
+  html[dir="rtl"] .navbar-links { right: auto; left: -100%; border-left: 0; border-right: 1px solid rgba(201, 168, 76, .35); }
+  html[dir="rtl"] .navbar-links.active { right: auto; left: 0; }
+  html[dir="rtl"] .navbar-links a { text-align: right; }
+  html[dir="rtl"] .redes-nav { border-right: 0; margin-right: 0; padding: 10px 24px 0 0; }
+}
+@media (min-width: 769px) { html[dir="rtl"] .whatsapp-float { padding: 7px 7px 7px 26px; } }

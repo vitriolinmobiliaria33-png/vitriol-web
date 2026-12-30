@@ -186,3 +186,21 @@ img.bandera {
   .navbar-links:has(.redes-nav) { gap: 1rem; }
   .navbar-links:has(.redes-nav) a { font-size: 13.5px; letter-spacing: 0.03em; }
 }
+
+/* 30/12/2026: con el hebreo son cinco idiomas más en el menú. Hasta 1.459 px van sólo las banderas, hasta
+   1.839 px la sigla y de ahí en más el nombre. Medido en todas las páginas de listado, de 901 a 2.000 px. */
+@media (min-width: 901px) and (max-width: 1459.98px) {
+  .navbar .navbar-links:has(.redes-nav) .idioma-switch { font-size: 0 !important; gap: 0; padding: 5px 6px !important; }
+  .navbar .navbar-links:has(.redes-nav) .idioma-switch span { display: none; }
+}
+@media (min-width: 1460px) and (max-width: 1839.98px) {
+  .navbar .navbar-links:has(.redes-nav) .idioma-switch .idioma-nombre { display: none; }
+  .navbar .navbar-links:has(.redes-nav) .idioma-switch .idioma-codigo { display: inline; }
+}
+@media (min-width: 901px) and (max-width: 1160.98px) {
+  .navbar { padding-left: 24px !important; padding-right: 24px !important; }
+  .navbar .navbar-links:has(.redes-nav) { gap: 0.62rem; }
+  .navbar .navbar-links:has(.redes-nav) a { font-size: 12.5px; letter-spacing: 0.01em; }
+  .navbar .navbar-links:has(.redes-nav) .redes-nav { gap: 8px; margin-left: 0; margin-right: 0; padding-left: 8px; }
+  .navbar .navbar-links:has(.redes-nav) .idioma-switch { padding: 4px 4px !important; }
+}
